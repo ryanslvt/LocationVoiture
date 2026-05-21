@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Location de voitures aux Comores — Véhicules récents, assistance 24h/7j, livraison aéroport. Grande Comore, Anjouan, Mohéli." />
+  <title>ComoDrive — Location Auto Comores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════ -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+
+      <!-- Logo -->
+      <a href="#" class="logo" aria-label="ComoDrive — Accueil">
+        <span class="logo__icon" aria-hidden="true">
+          <!-- SVG Lune et étoiles stylisées (référence au drapeau comorien) -->
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="17" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M22 11C19.2 11 17 13.2 17 16C17 18.8 19.2 21 22 21C20.4 21 19 19.6 19 18C19 16.4 20.4 15 22 15C23.6 15 25 16.4 25 18C25 19.6 23.6 21 22 21C24.8 21 27 18.8 27 16C27 13.2 24.8 11 22 11Z" fill="currentColor"/>
+            <circle cx="13" cy="13" r="1.2" fill="currentColor"/>
+            <circle cx="15.5" cy="10" r="0.9" fill="currentColor"/>
+            <circle cx="10.5" cy="10.5" r="0.7" fill="currentColor"/>
+            <circle cx="11" cy="16" r="0.7" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="logo__text">Como<strong>Drive</strong></span>
+      </a>
+
+      <!-- Drapeau + nav desktop -->
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#flotte" class="nav__link">Nos véhicules</a>
+        <a href="#avantages" class="nav__link">Nos garanties</a>
+        <a href="#couverture" class="nav__link">Nos îles</a>
+        <a href="#contact" class="nav__link">Contact</a>
+      </nav>
+
+      <!-- Actions header -->
+      <div class="header__actions">
+        <!-- Drapeau Comores SVG inline -->
+        <span class="flag" title="Union des Comores" aria-label="Drapeau des Comores">
+          <svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+            <rect width="30" height="20" fill="#3A75C4"/>
+            <!-- 4 bandes horizontales des îles -->
+            <rect y="0"  width="30" height="5"  fill="#FFC61E"/>
+            <rect y="5"  width="30" height="5"  fill="#FFFFFF"/>
+            <rect y="10" width="30" height="5"  fill="#CE1126"/>
+            <rect y="15" width="30" height="5"  fill="#3A75C4"/>
+            <!-- Triangle vert -->
+            <polygon points="0,0 12,10 0,20" fill="#009A44"/>
+            <!-- Croissant + 4 étoiles blanches -->
+            <path d="M7 7.5C5.6 7.5 4.5 8.6 4.5 10C4.5 11.4 5.6 12.5 7 12.5C6.1 12.5 5.4 11.8 5.4 10.8C5.4 9.7 6.1 9 7 9C7.9 9 8.6 9.7 8.6 10.8C8.6 11.8 7.9 12.5 7 12.5C8.4 12.5 9.5 11.4 9.5 10C9.5 8.6 8.4 7.5 7 7.5Z" fill="white"/>
+            <polygon points="6,5.5 6.3,6.3 7.1,6.3 6.5,6.8 6.7,7.6 6,7.1 5.3,7.6 5.5,6.8 4.9,6.3 5.7,6.3" fill="white" transform="scale(0.65) translate(2.5,0)"/>
+            <polygon points="6,5.5 6.3,6.3 7.1,6.3 6.5,6.8 6.7,7.6 6,7.1 5.3,7.6 5.5,6.8 4.9,6.3 5.7,6.3" fill="white" transform="scale(0.65) translate(2.5,3)"/>
+            <polygon points="6,5.5 6.3,6.3 7.1,6.3 6.5,6.8 6.7,7.6 6,7.1 5.3,7.6 5.5,6.8 4.9,6.3 5.7,6.3" fill="white" transform="scale(0.65) translate(2.5,6)"/>
+            <polygon points="6,5.5 6.3,6.3 7.1,6.3 6.5,6.8 6.7,7.6 6,7.1 5.3,7.6 5.5,6.8 4.9,6.3 5.7,6.3" fill="white" transform="scale(0.65) translate(2.5,9)"/>
+          </svg>
+        </span>
+
+        <a href="https://wa.me/2697000000?text=Bonjour%20ComoDrive%2C%20je%20souhaite%20louer%20un%20v%C3%A9hicule." 
+           class="btn btn--whatsapp" 
+           target="_blank" 
+           rel="noopener"
+           aria-label="Contacter via WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.94 1.397 5.617L0 24l6.545-1.379C8.178 23.502 10.06 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.637-.49-5.154-1.347l-.37-.217-3.826.805.84-3.7-.24-.382C2.504 15.553 2 13.84 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          WhatsApp
+        </a>
+
+        <!-- Hamburger mobile -->
+        <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile overlay -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Navigation mobile">
+        <a href="#flotte" class="mobile-nav__link">Nos véhicules</a>
+        <a href="#avantages" class="mobile-nav__link">Nos garanties</a>
+        <a href="#couverture" class="mobile-nav__link">Nos îles</a>
+        <a href="#contact" class="mobile-nav__link">Contact</a>
+        <a href="https://wa.me/2697000000" class="mobile-nav__link mobile-nav__link--cta" target="_blank" rel="noopener">
+          📱 Nous appeler / WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════════ -->
+    <section class="hero" id="accueil" aria-label="Accueil">
+      <!-- Fond décoratif -->
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__ocean"></div>
+        <div class="hero__glow hero__glow--1"></div>
+        <div class="hero__glow hero__glow--2"></div>
+        <div class="hero__grid"></div>
+      </div>
+
+      <!-- Bandelettes couleurs des îles -->
+      <div class="island-strip" aria-hidden="true">
+        <span class="island-strip__bar" style="background:#FFC61E"></span>
+        <span class="island-strip__bar" style="background:#ffffff"></span>
+        <span class="island-strip__bar" style="background:#CE1126"></span>
+        <span class="island-strip__bar" style="background:#009A44"></span>
+      </div>
+
+      <div class="hero__content container">
+        <div class="hero__text">
+          <p class="hero__eyebrow">
+            <span class="dot dot--green"></span>
+            Disponible maintenant — Grande Comore, Anjouan, Mohéli
+          </p>
+          <h1 class="hero__title">
+            Votre partenaire<br/>
+            <em>de confiance</em> pour<br/>
+            rouler sereinement
+          </h1>
+          <p class="hero__subtitle">
+            Locaux, touristes ou diaspora — profitez d'une flotte récente, assurée tous risques, livrée directement à l'aéroport de Moroni ou chez vous.
+          </p>
+          <div class="hero__ctas">
+            <a href="#flotte" class="btn btn--primary">
+              Voir nos véhicules disponibles
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </a>
+            <a href="tel:+2697000000" class="btn btn--ghost">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              Appeler directement
+            </a>
+          </div>
+          <!-- Trust badges -->
+          <div class="trust-bar">
+            <div class="trust-bar__item">
+              <span class="trust-bar__icon">🛡️</span>
+              <span>Assurance<br/>tous risques</span>
+            </div>
+            <div class="trust-bar__divider" aria-hidden="true"></div>
+            <div class="trust-bar__item">
+              <span class="trust-bar__icon">🕐</span>
+              <span>Assistance<br/>24h/7j</span>
+            </div>
+            <div class="trust-bar__divider" aria-hidden="true"></div>
+            <div class="trust-bar__item">
+              <span class="trust-bar__icon">✈️</span>
+              <span>Livraison<br/>aéroport AHA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Voiture hero (illustration SVG stylisée) -->
+        <div class="hero__visual" aria-hidden="true">
+          <div class="car-showcase">
+            <svg class="car-svg" viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ombre portée -->
+              <ellipse cx="260" cy="245" rx="185" ry="12" fill="rgba(0,0,0,0.35)"/>
+              <!-- Carrosserie principale -->
+              <path d="M60 180 L60 145 Q62 135 75 128 L145 95 Q165 82 210 78 L310 78 Q360 78 385 95 L440 128 Q458 135 460 145 L460 180 Q460 192 448 195 L72 195 Q60 192 60 180Z" fill="#1a3a6b"/>
+              <!-- Toit / vitres -->
+              <path d="M160 78 L185 52 Q200 40 230 38 L295 38 Q325 38 340 52 L365 78Z" fill="#0d2545"/>
+              <!-- Vitre avant -->
+              <path d="M178 78 L200 52 Q212 42 230 40 L260 40 L260 78Z" fill="#2d6be4" opacity="0.7"/>
+              <!-- Vitre arrière -->
+              <path d="M260 40 L295 40 Q318 40 332 52 L352 78 L260 78Z" fill="#2d6be4" opacity="0.7"/>
+              <!-- Vitre latérale gauche -->
+              <path d="M130 130 L155 95 L190 78 L210 78 L210 130Z" fill="#2d6be4" opacity="0.55"/>
+              <!-- Vitre latérale droite -->
+              <path d="M390 130 L365 95 L330 78 L310 78 L310 130Z" fill="#2d6be4" opacity="0.55"/>
+              <!-- Capot -->
+              <path d="M60 145 L90 128 L145 95 Q150 92 155 93 L160 78 L75 128 Q62 135 60 145Z" fill="#162e58"/>
+              <!-- Coffre -->
+              <path d="M460 145 L430 128 L385 95 Q380 92 375 93 L370 78 L440 128 Q458 135 460 145Z" fill="#162e58"/>
+              <!-- Jante avant -->
+              <circle cx="148" cy="196" r="34" fill="#0d1f3e"/>
+              <circle cx="148" cy="196" r="26" fill="#1a3a6b"/>
+              <circle cx="148" cy="196" r="16" fill="#0d1f3e"/>
+              <circle cx="148" cy="196" r="8"  fill="#c8a84b"/>
+              <!-- Rayons jante avant -->
+              <line x1="148" y1="170" x2="148" y2="186" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="148" y1="206" x2="148" y2="222" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="122" y1="196" x2="138" y2="196" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="158" y1="196" x2="174" y2="196" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="129" y1="177" x2="141" y2="189" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="155" y1="203" x2="167" y2="215" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="167" y1="177" x2="155" y2="189" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="129" y1="215" x2="141" y2="203" stroke="#c8a84b" stroke-width="2"/>
+              <!-- Jante arrière -->
+              <circle cx="372" cy="196" r="34" fill="#0d1f3e"/>
+              <circle cx="372" cy="196" r="26" fill="#1a3a6b"/>
+              <circle cx="372" cy="196" r="16" fill="#0d1f3e"/>
+              <circle cx="372" cy="196" r="8"  fill="#c8a84b"/>
+              <line x1="372" y1="170" x2="372" y2="186" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="372" y1="206" x2="372" y2="222" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="346" y1="196" x2="362" y2="196" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="382" y1="196" x2="398" y2="196" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="353" y1="177" x2="365" y2="189" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="379" y1="203" x2="391" y2="215" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="391" y1="177" x2="379" y2="189" stroke="#c8a84b" stroke-width="2"/>
+              <line x1="353" y1="215" x2="365" y2="203" stroke="#c8a84b" stroke-width="2"/>
+              <!-- Phare avant -->
+              <ellipse cx="82" cy="148" rx="14" ry="8" fill="#FFC61E" opacity="0.9"/>
+              <ellipse cx="82" cy="148" rx="9"  ry="5"  fill="#fff" opacity="0.7"/>
+              <!-- Feu arrière -->
+              <ellipse cx="440" cy="148" rx="12" ry="7" fill="#CE1126" opacity="0.85"/>
+              <!-- Ligne de chrome basse -->
+              <path d="M62 182 L458 182" stroke="#c8a84b" stroke-width="1.5" opacity="0.4"/>
+              <!-- Poignée de porte -->
+              <rect x="195" y="135" width="20" height="5" rx="2.5" fill="#c8a84b" opacity="0.7"/>
+              <rect x="310" y="135" width="20" height="5" rx="2.5" fill="#c8a84b" opacity="0.7"/>
+              <!-- Reflet sur le toit -->
+              <path d="M200 55 Q260 44 320 55" stroke="rgba(255,255,255,0.18)" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <!-- Halo lumineux sous la voiture -->
+            <div class="car-glow"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-hint" aria-hidden="true">
+        <div class="scroll-hint__arrow"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION FLOTTE
+    ═══════════════════════════════════════════════ -->
+    <section class="section fleet" id="flotte" aria-labelledby="fleet-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">Notre flotte</p>
+          <h2 class="section-title" id="fleet-title">Le véhicule qu'il vous faut</h2>
+          <p class="section-desc">Que vous sillonniez Moroni ou traversiez les pistes de l'île, nos véhicules sont entretenus, assurés et prêts à partir.</p>
+        </header>
+
+        <div class="fleet__grid">
+
+          <!-- Carte 1 — Citadine -->
+          <article class="car-card" data-category="citadine">
+            <div class="car-card__badge">Le plus populaire</div>
+            <div class="car-card__visual">
+              <!-- SVG citadine -->
+              <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="car-card__svg" aria-label="Citadine économique">
+                <ellipse cx="200" cy="190" rx="145" ry="9" fill="rgba(0,0,0,0.2)"/>
+                <path d="M45 155 L45 128 Q47 120 58 114 L115 85 Q130 75 165 72 L240 72 Q275 72 295 85 L350 114 Q362 120 355 128 L355 155 Q355 163 345 165 L55 165 Q45 163 45 155Z" fill="#009A44"/>
+                <path d="M120 72 L140 50 Q152 40 175 38 L230 38 Q250 38 262 50 L280 72Z" fill="#007a33"/>
+                <path d="M135 72 L152 52 Q162 43 175 40 L202 40 L202 72Z" fill="#4db8ff" opacity="0.65"/>
+                <path d="M202 40 L230 40 Q248 40 260 52 L276 72 L202 72Z" fill="#4db8ff" opacity="0.65"/>
+                <path d="M100 110 L118 85 L148 72 L162 72 L162 110Z" fill="#4db8ff" opacity="0.5"/>
+                <path d="M300 110 L282 85 L252 72 L238 72 L238 110Z" fill="#4db8ff" opacity="0.5"/>
+                <circle cx="118" cy="166" r="27" fill="#0d1f3e"/>
+                <circle cx="118" cy="166" r="19" fill="#1a3a6b"/>
+                <circle cx="118" cy="166" r="11" fill="#0d1f3e"/>
+                <circle cx="118" cy="166" r="5"  fill="#FFC61E"/>
+                <circle cx="288" cy="166" r="27" fill="#0d1f3e"/>
+                <circle cx="288" cy="166" r="19" fill="#1a3a6b"/>
+                <circle cx="288" cy="166" r="11" fill="#0d1f3e"/>
+                <circle cx="288" cy="166" r="5"  fill="#FFC61E"/>
+                <ellipse cx="62"  cy="126" rx="11" ry="7" fill="#FFC61E" opacity="0.9"/>
+                <ellipse cx="340" cy="126" rx="10" ry="6" fill="#CE1126" opacity="0.85"/>
+              </svg>
+            </div>
+            <div class="car-card__body">
+              <div class="car-card__header">
+                <div>
+                  <p class="car-card__category">Citadine Économique</p>
+                  <h3 class="car-card__name">Hyundai i10 <span>/ Kia Picanto</span></h3>
+                </div>
+                <div class="car-card__price-block">
+                  <span class="car-card__price">15 000 <small>KMF/j</small></span>
+                  <span class="car-card__price-alt">≈ 30 €/j</span>
+                </div>
+              </div>
+              <p class="car-card__tagline">Idéal pour Moroni et ses environs. Maniable, économe en carburant, parfaite pour la ville.</p>
+              <ul class="car-card__specs" aria-label="Caractéristiques">
+                <li><span class="spec-icon">❄️</span> Climatisation</li>
+                <li><span class="spec-icon">⚙️</span> Manuelle ou Automatique</li>
+                <li><span class="spec-icon">👥</span> 5 places</li>
+                <li><span class="spec-icon">⛽</span> Faible consommation</li>
+              </ul>
+              <a href="https://wa.me/2697000000?text=Bonjour%20ComoDrive%2C%20je%20souhaite%20r%C3%A9server%20la%20Hyundai%20i10%20%2F%20Kia%20Picanto%20pour%20les%20dates..." 
+                 class="btn btn--reserve" 
+                 target="_blank" 
+                 rel="noopener"
+                 aria-label="Réserver la citadine via WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.94 1.397 5.617L0 24l6.545-1.379C8.178 23.502 10.06 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.637-.49-5.154-1.347l-.37-.217-3.826.805.84-3.7-.24-.382C2.504 15.553 2 13.84 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Réserver via WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <!-- Carte 2 — SUV -->
+          <article class="car-card car-card--featured" data-category="suv">
+            <div class="car-card__badge car-card__badge--gold">Recommandé</div>
+            <div class="car-card__visual">
+              <svg viewBox="0 0 420 210" fill="none" xmlns="http://www.w3.org/2000/svg" class="car-card__svg" aria-label="SUV 4x4 urbain">
+                <ellipse cx="210" cy="200" rx="160" ry="10" fill="rgba(0,0,0,0.25)"/>
+                <!-- Corps SUV -->
+                <path d="M35 165 L35 125 Q37 112 52 105 L125 74 Q145 64 185 60 L255 60 Q305 60 330 74 L395 105 Q408 112 385 125 L385 165 Q385 175 373 178 L47 178 Q35 175 35 165Z" fill="#1a3a6b"/>
+                <!-- Toit plat SUV -->
+                <path d="M130 60 L148 38 Q162 28 192 26 L270 26 Q298 26 312 38 L330 60Z" fill="#0d2545"/>
+                <!-- Vitres -->
+                <path d="M145 60 L160 40 Q170 31 192 29 L220 29 L220 60Z" fill="#3d8bcd" opacity="0.65"/>
+                <path d="M220 29 L270 29 Q296 29 310 40 L326 60 L220 60Z" fill="#3d8bcd" opacity="0.65"/>
+                <path d="M95 115 L115 74 L145 60 L162 60 L162 115Z" fill="#3d8bcd" opacity="0.5"/>
+                <path d="M325 115 L305 74 L275 60 L258 60 L258 115Z" fill="#3d8bcd" opacity="0.5"/>
+                <!-- Jantes costaud -->
+                <circle cx="110" cy="178" r="32" fill="#081626"/>
+                <circle cx="110" cy="178" r="23" fill="#122647"/>
+                <circle cx="110" cy="178" r="14" fill="#081626"/>
+                <circle cx="110" cy="178" r="6"  fill="#c8a84b"/>
+                <circle cx="310" cy="178" r="32" fill="#081626"/>
+                <circle cx="310" cy="178" r="23" fill="#122647"/>
+                <circle cx="310" cy="178" r="14" fill="#081626"/>
+                <circle cx="310" cy="178" r="6"  fill="#c8a84b"/>
+                <!-- Phares + feux -->
+                <ellipse cx="55"  cy="128" rx="14" ry="9" fill="#FFC61E" opacity="0.95"/>
+                <ellipse cx="55"  cy="128" rx="8"  ry="5" fill="#fff"    opacity="0.7"/>
+                <ellipse cx="375" cy="128" rx="13" ry="8" fill="#CE1126" opacity="0.9"/>
+                <!-- Grille avant -->
+                <rect x="42" y="137" width="22" height="14" rx="2" fill="#0d1f3e"/>
+                <line x1="48" y1="137" x2="48" y2="151" stroke="#1a3a6b" stroke-width="1"/>
+                <line x1="54" y1="137" x2="54" y2="151" stroke="#1a3a6b" stroke-width="1"/>
+                <line x1="60" y1="137" x2="60" y2="151" stroke="#1a3a6b" stroke-width="1"/>
+                <!-- Barre de toit -->
+                <rect x="132" y="23" width="156" height="5" rx="2.5" fill="#c8a84b" opacity="0.6"/>
+                <!-- Marchepied -->
+                <rect x="75" y="172" width="270" height="6" rx="3" fill="#0d2545"/>
+              </svg>
+            </div>
+            <div class="car-card__body">
+              <div class="car-card__header">
+                <div>
+                  <p class="car-card__category">SUV / 4×4 Urbain</p>
+                  <h3 class="car-card__name">Dacia Duster <span>/ Hyundai Tucson</span></h3>
+                </div>
+                <div class="car-card__price-block">
+                  <span class="car-card__price">25 000 <small>KMF/j</small></span>
+                  <span class="car-card__price-alt">≈ 50 €/j</span>
+                </div>
+              </div>
+              <p class="car-card__tagline">Indispensable pour les routes inter-villes et les montées vers le Karthala. Confort et robustesse.</p>
+              <ul class="car-card__specs" aria-label="Caractéristiques">
+                <li><span class="spec-icon">❄️</span> Climatisation</li>
+                <li><span class="spec-icon">⚙️</span> Automatique</li>
+                <li><span class="spec-icon">👥</span> 5 places</li>
+                <li><span class="spec-icon">🏔️</span> Routes inter-îles</li>
+              </ul>
+              <a href="https://wa.me/2697000000?text=Bonjour%20ComoDrive%2C%20je%20souhaite%20r%C3%A9server%20le%20SUV%20Dacia%20Duster%20%2F%20Hyundai%20Tucson%20pour%20les%20dates..." 
+                 class="btn btn--reserve btn--reserve-gold" 
+                 target="_blank" 
+                 rel="noopener"
+                 aria-label="Réserver le SUV via WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.94 1.397 5.617L0 24l6.545-1.379C8.178 23.502 10.06 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.637-.49-5.154-1.347l-.37-.217-3.826.805.84-3.7-.24-.382C2.504 15.553 2 13.84 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Réserver via WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <!-- Carte 3 — Pick-up -->
+          <article class="car-card" data-category="pickup">
+            <div class="car-card__visual">
+              <svg viewBox="0 0 440 210" fill="none" xmlns="http://www.w3.org/2000/svg" class="car-card__svg" aria-label="Pick-up tout-terrain">
+                <ellipse cx="220" cy="200" rx="170" ry="10" fill="rgba(0,0,0,0.25)"/>
+                <!-- Cabine -->
+                <path d="M35 168 L35 130 Q37 118 52 110 L130 80 Q148 70 180 67 L240 67 Q268 67 282 80 L310 95 L310 168 Q310 178 298 180 L47 180 Q35 178 35 168Z" fill="#2c1810"/>
+                <path d="M125 67 L145 44 Q157 33 180 31 L225 31 Q245 31 258 44 L275 67Z" fill="#1e1008"/>
+                <path d="M140 67 L156 46 Q165 35 180 33 L210 33 L210 67Z" fill="#5b9bd5" opacity="0.6"/>
+                <path d="M210 33 L225 33 Q244 33 256 46 L272 67 L210 67Z" fill="#5b9bd5" opacity="0.6"/>
+                <path d="M95 118 L115 80 L140 67 L158 67 L158 118Z" fill="#5b9bd5" opacity="0.45"/>
+                <!-- Benne arrière -->
+                <path d="M310 95 L420 95 L420 168 Q420 178 408 180 L310 180Z" fill="#251408"/>
+                <rect x="316" y="100" width="98" height="68" rx="2" fill="#1e1008" opacity="0.5"/>
+                <!-- Séparation benne -->
+                <rect x="308" y="90" width="8" height="92" fill="#3a1d0e"/>
+                <!-- Jantes larges -->
+                <circle cx="112" cy="180" r="34" fill="#1a0c06"/>
+                <circle cx="112" cy="180" r="25" fill="#2c1810"/>
+                <circle cx="112" cy="180" r="15" fill="#1a0c06"/>
+                <circle cx="112" cy="180" r="7"  fill="#CE1126"/>
+                <circle cx="375" cy="180" r="34" fill="#1a0c06"/>
+                <circle cx="375" cy="180" r="25" fill="#2c1810"/>
+                <circle cx="375" cy="180" r="15" fill="#1a0c06"/>
+                <circle cx="375" cy="180" r="7"  fill="#CE1126"/>
+                <!-- Phares robustes -->
+                <rect x="40"  y="120" width="22" height="14" rx="3" fill="#FFC61E" opacity="0.9"/>
+                <rect x="40"  y="120" width="22" height="14" rx="3" fill="#fff"    opacity="0.3"/>
+                <rect x="404" y="120" width="16" height="10" rx="2" fill="#CE1126" opacity="0.9"/>
+                <!-- Bull bar avant -->
+                <path d="M40 152 Q38 160 40 168" stroke="#888" stroke-width="3" fill="none"/>
+                <path d="M40 152 L62 152" stroke="#888" stroke-width="3"/>
+                <path d="M40 168 L62 168" stroke="#888" stroke-width="3"/>
+                <path d="M62 148 L62 172" stroke="#888" stroke-width="4"/>
+              </svg>
+            </div>
+            <div class="car-card__body">
+              <div class="car-card__header">
+                <div>
+                  <p class="car-card__category">Pick-up / Tout-Terrain</p>
+                  <h3 class="car-card__name">Toyota Hilux <span>/ L200</span></h3>
+                </div>
+                <div class="car-card__price-block">
+                  <span class="car-card__price">35 000 <small>KMF/j</small></span>
+                  <span class="car-card__price-alt">≈ 70 €/j</span>
+                </div>
+              </div>
+              <p class="car-card__tagline">Pour les pistes difficiles, le transport de matériaux, ou explorer les zones reculées de l'île en toute sécurité.</p>
+              <ul class="car-card__specs" aria-label="Caractéristiques">
+                <li><span class="spec-icon">❄️</span> Climatisation</li>
+                <li><span class="spec-icon">⚙️</span> Manuelle 4×4</li>
+                <li><span class="spec-icon">👥</span> 5 places + benne</li>
+                <li><span class="spec-icon">🛤️</span> Toutes pistes</li>
+              </ul>
+              <a href="https://wa.me/2697000000?text=Bonjour%20ComoDrive%2C%20je%20souhaite%20r%C3%A9server%20le%20Toyota%20Hilux%20pour%20les%20dates..." 
+                 class="btn btn--reserve" 
+                 target="_blank" 
+                 rel="noopener"
+                 aria-label="Réserver le pick-up via WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.94 1.397 5.617L0 24l6.545-1.379C8.178 23.502 10.06 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.637-.49-5.154-1.347l-.37-.217-3.826.805.84-3.7-.24-.382C2.504 15.553 2 13.84 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Réserver via WhatsApp
+              </a>
+            </div>
+          </article>
+
+        </div><!-- /.fleet__grid -->
+
+        <p class="fleet__note">
+          <strong>Besoin d'un autre véhicule ?</strong> Contactez-nous, nous avons peut-être la solution. Prix dégressifs à la semaine.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         AVANTAGES / GARANTIES
+    ═══════════════════════════════════════════════ -->
+    <section class="section guarantees" id="avantages" aria-labelledby="guarantees-title">
+      <div class="container">
+        <header class="section-header section-header--light">
+          <p class="section-eyebrow section-eyebrow--light">Pourquoi nous choisir</p>
+          <h2 class="section-title section-title--light" id="guarantees-title">Location sans mauvaise surprise</h2>
+        </header>
+
+        <div class="guarantees__grid">
+          <div class="guarantee-card" data-index="1">
+            <div class="guarantee-card__icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" fill="rgba(0,154,68,0.15)" stroke="#009A44" stroke-width="1.5"/>
+                <path d="M24 10L36 15V24C36 30.627 30.627 37 24 38C17.373 37 12 30.627 12 24V15L24 10Z" fill="#009A44" opacity="0.2" stroke="#009A44" stroke-width="1.5"/>
+                <path d="M17 24L21.5 28.5L31 19" stroke="#009A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="guarantee-card__title">Assurance Tous Risques Incluse</h3>
+            <p class="guarantee-card__text">Pas de surprise en cas d'incident. Chaque véhicule est couvert tous risques pendant toute la durée de votre location.</p>
+            <div class="guarantee-card__accent" aria-hidden="true"></div>
+          </div>
+
+          <div class="guarantee-card" data-index="2">
+            <div class="guarantee-card__icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" fill="rgba(200,168,75,0.12)" stroke="#c8a84b" stroke-width="1.5"/>
+                <circle cx="24" cy="24" r="10" fill="#c8a84b" opacity="0.15"/>
+                <path d="M24 14V24L30 30" stroke="#c8a84b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="24" cy="24" r="2" fill="#c8a84b"/>
+                <path d="M38 10L40 8M10 10L8 8M38 38L40 40M10 38L8 40" stroke="#c8a84b" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="guarantee-card__title">Assistance 24h/7j sur l'île</h3>
+            <p class="guarantee-card__text">Une panne ? Un problème ? Notre équipe est joignable à toute heure, 7 jours sur 7, pour vous dépanner où que vous soyez.</p>
+            <div class="guarantee-card__accent" aria-hidden="true"></div>
+          </div>
+
+          <div class="guarantee-card" data-index="3">
+            <div class="guarantee-card__icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" fill="rgba(61,139,205,0.12)" stroke="#3d8bcd" stroke-width="1.5"/>
+                <path d="M14 28C14 28 17 20 24 20C31 20 34 28 34 28" stroke="#3d8bcd" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18 22L14 28H20L22 34H26L28 28H34L30 22" stroke="#3d8bcd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="24" cy="17" r="3" stroke="#3d8bcd" stroke-width="2"/>
+                <path d="M22 34L24 38L26 34" stroke="#3d8bcd" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="guarantee-card__title">Véhicules récents et révisés</h3>
+            <p class="guarantee-card__text">Notre flotte est renouvelée régulièrement et chaque véhicule passe une révision complète avant chaque mise à disposition.</p>
+            <div class="guarantee-card__accent" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Bande de confiance additionnelle -->
+        <div class="extra-trust">
+          <div class="extra-trust__item">
+            <strong>+500</strong>
+            <span>clients satisfaits</span>
+          </div>
+          <div class="extra-trust__sep" aria-hidden="true"></div>
+          <div class="extra-trust__item">
+            <strong>3 îles</strong>
+            <span>de couverture</span>
+          </div>
+          <div class="extra-trust__sep" aria-hidden="true"></div>
+          <div class="extra-trust__item">
+            <strong>0€</strong>
+            <span>frais cachés</span>
+          </div>
+          <div class="extra-trust__sep" aria-hidden="true"></div>
+          <div class="extra-trust__item">
+            <strong>24h</strong>
+            <span>assistance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         COUVERTURE INTER-ÎLES
+    ═══════════════════════════════════════════════ -->
+    <section class="section coverage" id="couverture" aria-labelledby="coverage-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">Présence nationale</p>
+          <h2 class="section-title" id="coverage-title">Disponibles sur les trois îles</h2>
+          <p class="section-desc">Que vous arriviez par l'aéroport international ou que vous planifiiez un tour inter-îles, nous sommes là pour vous accompagner.</p>
+        </header>
+
+        <div class="coverage__grid">
+
+          <div class="island-card island-card--ngazidja">
+            <div class="island-card__header">
+              <span class="island-card__emoji" aria-hidden="true">🌋</span>
+              <div>
+                <h3 class="island-card__name">Grande Comore</h3>
+                <p class="island-card__sub">Ngazidja</p>
+              </div>
+            </div>
+            <ul class="island-card__list">
+              <li>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.707 2.293a1 1 0 00-1.414 0L6 8.586 3.707 6.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Aéroport Prince Said Ibrahim (HAH)
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.707 2.293a1 1 0 00-1.414 0L6 8.586 3.707 6.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Moroni — Centre-ville
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.707 2.293a1 1 0 00-1.414 0L6 8.586 3.707 6.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Livraison hôtel / domicile
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.707 2.293a1 1 0 00-1.414 0L6 8.586 3.707 6.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Tour du Karthala disponible
+              </li>
+            </ul>
+            <span class="island-card__tag island-card__tag--main">Agence principale</span>
+          </div>
+
+          <div class="island-card island-card--ndzuani">
+            <div class="island-card__header">
+              <span class="island-card__emoji" aria-hidden="true">🌿</span>
+              <div>
+                <h3 class="island-card__name">Anjouan</h3>
+                <p class="island-card__sub">Ndzuani</p>
+              </div>
+            </div>
+            <ul class="island-card__list">
+              <li>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.707 2.293a1 1 0 00-1.414 0L6 8.586 3.707 6.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Aéroport de Ouani
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.707 2.293a1 1 0 00-1.414 0L6 8.586 3.707 6.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Mutsamudu — Centre
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.707 2.293a1 1 0 00-1.414 0L6 8.586 3.707 6.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Sur demande avancée
+              </li>
+            </ul>
+            <span class="island-card__tag">Disponible</span>
+          </div>
+
+          <div class="island-card island-card--mwali">
+            <div class="island-card__header">
+              <span class="island-card__emoji" aria-hidden="true">🐬</span>
+              <div>
+                <h3 class="island-card__name">Mohéli</h3>
+                <p class="island-card__sub">Mwali</p>
+              </div>
+            </div>
+            <ul class="island-card__list">
+              <li>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.707 2.293a1 1 0 00-1.414 0L6 8.586 3.707 6.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Aéroport de Bandar Es Salam
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.707 2.293a1 1 0 00-1.414 0L6 8.586 3.707 6.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Fomboni — Centre
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.707 2.293a1 1 0 00-1.414 0L6 8.586 3.707 6.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"/></svg>
+                Parc Marin de Mohéli
+              </li>
+            </ul>
+            <span class="island-card__tag">Disponible</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         CTA BANDE FINALE
+    ═══════════════════════════════════════════════ -->
+    <section class="cta-band" aria-label="Appel à l'action">
+      <div class="container">
+        <div class="cta-band__inner">
+          <div class="cta-band__text">
+            <h2>Prêt à réserver votre véhicule ?</h2>
+            <p>Répondez en quelques secondes. Pas de formulaire complexe, juste WhatsApp.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a href="https://wa.me/2697000000?text=Bonjour%20ComoDrive%2C%20je%20souhaite%20louer%20un%20v%C3%A9hicule." 
+               class="btn btn--primary btn--large" 
+               target="_blank" 
+               rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.94 1.397 5.617L0 24l6.545-1.379C8.178 23.502 10.06 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.637-.49-5.154-1.347l-.37-.217-3.826.805.84-3.7-.24-.382C2.504 15.553 2 13.84 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+              Réserver sur WhatsApp
+            </a>
+            <a href="tel:+2697000000" class="btn btn--ghost btn--large">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              +269 70 00 00 00
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════ -->
+  <footer class="footer" id="contact" aria-label="Pied de page">
+    <!-- Bandelettes îles inversées -->
+    <div class="island-strip island-strip--footer" aria-hidden="true">
+      <span class="island-strip__bar" style="background:#009A44"></span>
+      <span class="island-strip__bar" style="background:#CE1126"></span>
+      <span class="island-strip__bar" style="background:#ffffff; opacity:0.3"></span>
+      <span class="island-strip__bar" style="background:#FFC61E"></span>
+    </div>
+
+    <div class="container">
+      <div class="footer__grid">
+
+        <!-- Colonne Marque -->
+        <div class="footer__brand">
+          <a href="#" class="logo logo--footer" aria-label="ComoDrive">
+            <span class="logo__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="18" cy="18" r="17" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M22 11C19.2 11 17 13.2 17 16C17 18.8 19.2 21 22 21C20.4 21 19 19.6 19 18C19 16.4 20.4 15 22 15C23.6 15 25 16.4 25 18C25 19.6 23.6 21 22 21C24.8 21 27 18.8 27 16C27 13.2 24.8 11 22 11Z" fill="currentColor"/>
+                <circle cx="13" cy="13" r="1.2" fill="currentColor"/>
+                <circle cx="15.5" cy="10" r="0.9" fill="currentColor"/>
+                <circle cx="10.5" cy="10.5" r="0.7" fill="currentColor"/>
+                <circle cx="11" cy="16" r="0.7" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="logo__text">Como<strong>Drive</strong></span>
+          </a>
+          <p class="footer__brand-text">Votre partenaire de confiance pour la location de véhicules aux Comores. Locaux, touristes, diaspora — bienvenue.</p>
+          <div class="footer__socials">
+            <a href="#" class="social-link" aria-label="Facebook ComoDrive">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram ComoDrive">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://wa.me/2697000000" class="social-link" aria-label="WhatsApp ComoDrive" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.94 1.397 5.617L0 24l6.545-1.379C8.178 23.502 10.06 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.637-.49-5.154-1.347l-.37-.217-3.826.805.84-3.7-.24-.382C2.504 15.553 2 13.84 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Colonne Contact -->
+        <div class="footer__col">
+          <h4 class="footer__col-title">Nous trouver</h4>
+          <address class="footer__address">
+            <p>
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a5 5 0 00-5 5c0 3.5 5 9 5 9s5-5.5 5-9a5 5 0 00-5-5zm0 7a2 2 0 110-4 2 2 0 010 4z"/></svg>
+              Moroni, Hamramba<br/>Union des Comores
+            </p>
+            <p>
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.654 1.328a.678.678 0 00-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 004.168 6.608 17.569 17.569 0 006.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 00-.063-1.015l-2.307-1.794a.678.678 0 00-.58-.122l-2.19.547a1.745 1.745 0 01-1.657-.459L5.482 9.092a1.745 1.745 0 01-.46-1.657l.548-2.19a.678.678 0 00-.122-.58L3.654 1.328z"/></svg>
+              +269 70 00 00 00
+            </p>
+            <p>
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H2a2 2 0 01-2-2V4zm2-1a1 1 0 00-1 1v.217l7 4.2 7-4.2V4a1 1 0 00-1-1H2zm13 2.383l-4.758 2.855L15 11.114v-5.73zm-.034 6.878L9.271 8.82 8 9.583 6.728 8.82l-5.694 3.44A1 1 0 002 13h12a1 1 0 00.966-.739zM1 11.114l4.758-2.876L1 5.383v5.73z"/></svg>
+              contact@comodrive.km
+            </p>
+          </address>
+        </div>
+
+        <!-- Colonne Horaires -->
+        <div class="footer__col">
+          <h4 class="footer__col-title">Horaires d'ouverture</h4>
+          <dl class="footer__hours">
+            <div class="footer__hours-row">
+              <dt>Lun – Ven</dt>
+              <dd>07h30 – 18h00</dd>
+            </div>
+            <div class="footer__hours-row">
+              <dt>Samedi</dt>
+              <dd>08h00 – 16h00</dd>
+            </div>
+            <div class="footer__hours-row">
+              <dt>Dimanche</dt>
+              <dd>Sur RDV WhatsApp</dd>
+            </div>
+          </dl>
+          <p class="footer__note-hours">
+            <span class="dot dot--green"></span>
+            Assistance disponible 24h/7j
+          </p>
+        </div>
+
+        <!-- Colonne Liens -->
+        <div class="footer__col">
+          <h4 class="footer__col-title">Navigation</h4>
+          <ul class="footer__links">
+            <li><a href="#flotte">Notre flotte</a></li>
+            <li><a href="#avantages">Nos garanties</a></li>
+            <li><a href="#couverture">Zones de couverture</a></li>
+            <li><a href="#">Conditions générales</a></li>
+            <li><a href="#">Politique de confidentialité</a></li>
+          </ul>
+        </div>
+
+      </div><!-- /.footer__grid -->
+
+      <div class="footer__bottom">
+        <p>© <span id="year"></span> ComoDrive. Tous droits réservés. Moroni, Union des Comores.</p>
+        <p class="footer__legal">Entreprise enregistrée — RC Moroni • TVA Non applicable (régime franchise)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bouton WhatsApp flottant mobile -->
+  <a href="https://wa.me/2697000000?text=Bonjour%20ComoDrive%2C%20je%20souhaite%20louer%20un%20v%C3%A9hicule." 
+     class="fab-whatsapp" 
+     target="_blank" 
+     rel="noopener"
+     aria-label="Contacter ComoDrive sur WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.94 1.397 5.617L0 24l6.545-1.379C8.178 23.502 10.06 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.637-.49-5.154-1.347l-.37-.217-3.826.805.84-3.7-.24-.382C2.504 15.553 2 13.84 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
